@@ -7,13 +7,14 @@
 //   Test811.gs   — const T811_DATA = {...};
 //   NhhData.gs   — const NHH_DATA = {...};
 //   KonstData.gs — const KONST_DATA = {...};
+//   Qonun7Data.gs — const Q7_DATA = {...};
 // O'quvchi testni boshlagandagina savollarni oladi, kalit va tahlil esa test tugagach beriladi.
 // Bu fayllar faqat Google skriptga qo'yiladi va GitHub'ga yuklanmaydi.
 
 // Admin sahifasiga kirish paroli — o'zingiz o'zgartiring.
 const ADMIN_PAROL = "BU_YERGA_PAROL_YOZING";
 // Parolli testlar: test id → kirish paroli (GitHub'ga haqiqiy parol yozilmaydi, faqat Google skriptda).
-const TEST_PAROLLARI = { konst: "BU_YERGA_TEST_PAROLINI_YOZING" };
+const TEST_PAROLLARI = { konst: "BU_YERGA_TEST_PAROLINI_YOZING", q7: "BU_YERGA_TEST_PAROLINI_YOZING" };
 function testParol_(id) { return Object.prototype.hasOwnProperty.call(TEST_PAROLLARI, id) ? String(TEST_PAROLLARI[id]) : ""; }
 
 // Yashirin testlar: data — savollar turgan o'zgaruvchi nomi, kodVaraq — o'z kodlar varag'i,
@@ -28,7 +29,8 @@ const TESTLAR = {
   t8910:  { varaq: "8–10-sinf test", data: "T8910_DATA", kodVaraq: "Kodlar 8–10", bepul: true },
   t811:   { varaq: "11-sinf PRO test", data: "T811_DATA", kodVaraq: "Kodlar 11 PRO", bepul: true },
   nhh:    { varaq: "NHH PRO test", data: "NHH_DATA", kodVaraq: "Kodlar NHH", bepul: true, yopiq: true, sanash: true, daqiqa: 90 },
-  konst:  { varaq: "Konstitutsiya test", data: "KONST_DATA", kodVaraq: "Kodlar Konst", bepul: true, yopiq: true, sanash: true, rasch: true }
+  konst:  { varaq: "Konstitutsiya test", data: "KONST_DATA", kodVaraq: "Kodlar Konst", bepul: true, yopiq: true, sanash: true, rasch: true },
+  q7:     { varaq: "7 qonun test", data: "Q7_DATA", kodVaraq: "Kodlar 7 qonun", bepul: true, sanash: true, rasch: true, daqiqa: 90 }
 };
 function data_(id) {
   const n = TESTLAR[id].data;
@@ -37,6 +39,7 @@ function data_(id) {
   if (n === "T811_DATA") return typeof T811_DATA !== "undefined" ? T811_DATA : null;
   if (n === "NHH_DATA") return typeof NHH_DATA !== "undefined" ? NHH_DATA : null;
   if (n === "KONST_DATA") return typeof KONST_DATA !== "undefined" ? KONST_DATA : null;
+  if (n === "Q7_DATA") return typeof Q7_DATA !== "undefined" ? Q7_DATA : null;
   return null;
 }
 function pullik_(id) { return !!TESTLAR[id].data; }
