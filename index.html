@@ -202,6 +202,10 @@ h1{font-family:var(--f-display);font-size:clamp(24px,4.6vw,32px);font-weight:700
 .mrow.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
 .mrow.no p{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 70%,transparent);opacity:.75}
 .mbtns{display:flex;gap:4px;flex:none}
+.vb{min-width:34px;font-weight:700;font-size:12px}
+.vb[aria-pressed="true"]{color:#fff;border-color:transparent}
+.vb.v1[aria-pressed="true"]{background:#0e5c4a}.vb.v2[aria-pressed="true"]{background:#c8642e}.vb.v3[aria-pressed="true"]{background:#3a6ea5}
+.vrow.v1{background:color-mix(in srgb,#0e5c4a 12%,transparent)}.vrow.v2{background:color-mix(in srgb,#c8642e 12%,transparent)}.vrow.v3{background:color-mix(in srgb,#3a6ea5 12%,transparent)}
 .mb{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font:700 15px/1 var(--f-ui);cursor:pointer;display:grid;place-items:center;padding:0}
 .mb.y[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
 .mb.n[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff}
@@ -926,6 +930,13 @@ function show(i){
   $("qbody").classList.toggle("two",!!q[1]);
   if(q[1]){const va=vennAfter(q);if(q[3]==="venn"&&!va)ex.appendChild(venn(q));const mk=markable(q[1]);
     q[1].forEach((t,li)=>{
+      if(q[3]==="venn"&&/^[a-h]\) /.test(t)){ // Eyler-Venn: har bir bandni I/II/III sohaga qoralama sifatida belgilash (javobga ta'sir qilmaydi)
+        const m=(marks[i]||{})[li]||0,row=document.createElement("div");row.className="mrow vrow"+(m?" v"+m.length:"");
+        const p=document.createElement("p");p.textContent=t;const bx=document.createElement("div");bx.className="mbtns";
+        ["I","II","III"].forEach(v=>{const b=document.createElement("button");b.type="button";b.className="mb vb v"+v.length;b.textContent=v;
+          b.setAttribute("aria-pressed",String(m===v));b.setAttribute("aria-label",t.charAt(0)+" bandini "+v+" sohaga belgilash");
+          b.addEventListener("click",()=>setMark(i,li,v));bx.appendChild(b)});
+        row.append(p,bx);ex.appendChild(row);return}
       if(!mk[li]){const p=document.createElement("p");p.textContent=t;ex.appendChild(p);if(li===0&&va)ex.appendChild(venn(q));return}
       const m=(marks[i]||{})[li]||0;
       const row=document.createElement("div");row.className="mrow"+(m===1?" yes":m===-1?" no":"");
