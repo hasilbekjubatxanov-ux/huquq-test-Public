@@ -30,7 +30,7 @@ const TESTLAR = {
   t811:   { varaq: "11-sinf PRO test", data: "T811_DATA", kodVaraq: "Kodlar 11 PRO", bepul: true },
   nhh:    { varaq: "NHH PRO test", data: "NHH_DATA", kodVaraq: "Kodlar NHH", bepul: true, yopiq: true, sanash: true, daqiqa: 90 },
   konst:  { varaq: "Konstitutsiya test", data: "KONST_DATA", kodVaraq: "Kodlar Konst", bepul: true, yopiq: true, sanash: true, rasch: true },
-  q7:     { varaq: "7 qonun test", data: "Q7_DATA", kodVaraq: "Kodlar 7 qonun", bepul: true, sanash: true, rasch: true, daqiqa: 90 }
+  q7:     { varaq: "7 qonun test", data: "Q7_DATA", kodVaraq: "Kodlar 7 qonun", bepul: true, yopiq: true, sanash: true, rasch: true, daqiqa: 90 }
 };
 function data_(id) {
   const n = TESTLAR[id].data;
